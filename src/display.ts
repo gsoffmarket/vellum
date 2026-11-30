@@ -80,13 +80,13 @@ export function describeReceipt(receipt: Receipt, isAddressHidden: boolean): Rec
     isComplete,
     statusLabel: isComplete ? strings.complete : strings.partial,
     partialNotes: receipt.partial.map((reason) =>
-      reason.kind === "fill-limit"
-        ? strings.partialFillLimit(formatDate(reason.oldestMs))
+      reason.kind === "page-limit"
+        ? strings.partialPageLimit(formatDate(reason.readUntilMs))
         : strings.partialUnreadable(reason.count),
     ),
     partialShort: receipt.partial.map((reason) =>
-      reason.kind === "fill-limit"
-        ? strings.cardPartialFillLimit(formatDate(reason.oldestMs))
+      reason.kind === "page-limit"
+        ? strings.cardPartialPageLimit(formatDate(reason.readUntilMs))
         : strings.cardPartialUnreadable(reason.count),
     ),
     requested: formatWindow(receipt.requested),

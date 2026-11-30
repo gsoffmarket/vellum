@@ -53,7 +53,8 @@ export interface Window {
 
 /** PartialReason says why a receipt does not cover every fill in its requested window. */
 export type PartialReason =
-  | { kind: "fill-limit"; oldestMs: number }
+  /** page-limit means the newest fills were not read; the receipt covers fills up to readUntilMs. */
+  | { kind: "page-limit"; readUntilMs: number }
   | { kind: "unreadable-fills"; count: number };
 
 /** MarketLine is one market's share of the receipt. Fees are E8 USDC, notionals E16. */
@@ -110,10 +111,10 @@ export function buildReceipt(input: ReceiptInput): Receipt {
   const { fills, requested } = input;
   assertUnique(fills);
 
-  const fillLimit = input.partial.find((reason) => reason.kind === "fill-limit");
+  const pageLimit = input.partial.find((reason) => reason.kind === "page-limit");
   const observed: Window = {
-    startMs: fillLimit === undefined ? requested.startMs : fillLimit.oldestMs,
-    endMs: requested.endMs,
+    startMs: requested.startMs,
+    endMs: pageLimit === undefined ? requested.endMs : pageLimit.readUntilMs,
   };
 
   let fees = 0n;

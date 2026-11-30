@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   Budget,
-  RECEIPT_WEIGHT,
+  CANDLE_WEIGHT,
   ReadError,
   browserEffects,
   parseAddress,
@@ -86,51 +86,65 @@ describe("readFills", () => {
     const second = [...first.slice(-2), ...page(5_000, 3, () => 9_500)];
     const api = fakeApi([json(first), json(second)]);
 
-    const read = await readFills(ADDRESS, WINDOW, new Budget(RECEIPT_WEIGHT), () => {}, api.effects);
+    const read = await readFills(ADDRESS, WINDOW, () => {}, api.effects);
 
     expect(api.requests.map((r) => r["startTime"])).toEqual([1_000, 9_000]);
     expect(read.fills.length).toBe(2_003);
     expect(read.partial).toEqual([]);
   });
 
-  test("stops when a full page adds nothing new", async () => {
+  test("stops, and says so, when a full page adds nothing new", async () => {
+    // More than a page of fills at one timestamp: paging by time cannot get past it.
     const same = page(0, 2_000, () => 9_000);
     const api = fakeApi([json(same), json(same)]);
-    const read = await readFills(ADDRESS, WINDOW, new Budget(RECEIPT_WEIGHT), () => {}, api.effects);
+    const read = await readFills(ADDRESS, WINDOW, () => {}, api.effects);
     expect(api.requests.length).toBe(2);
     expect(read.fills.length).toBe(2_000);
+    expect(read.partial).toEqual([{ kind: "page-limit", readUntilMs: 9_000 }]);
   });
 
-  test("marks the receipt partial at the 10,000-fill limit", async () => {
-    const pages = [0, 1, 2, 3, 4].map((n) => json(page(n * 2_000, 2_000, (i) => 2_000 + n * 2_000 + i)));
-    const api = fakeApi([...pages, json([])]);
-    const read = await readFills(ADDRESS, WINDOW, new Budget(RECEIPT_WEIGHT), () => {}, api.effects);
-    expect(read.partial).toEqual([{ kind: "fill-limit", oldestMs: 2_000 }]);
+  // Regression: Hyperliquid's docs say only the 10,000 most recent fills are available, but the API
+  // returned 17,053 for one wallet on 30 Nov 2026. Vellum stopped at 8 pages, dropped the newest
+  // fills and called the receipt partial from the wrong end.
+  test("reads past 10,000 fills and stays complete when the API runs out", async () => {
+    const full = (n: number) => json(page(n * 2_000, 2_000, (i) => 2_000 + n * 2_000 + i));
+    const api = fakeApi([...[0, 1, 2, 3, 4, 5, 6, 7].map(full), json(page(16_000, 1_053, (i) => 30_000 + i))]);
+    const read = await readFills(ADDRESS, WINDOW, () => {}, api.effects);
+    expect(read.fills.length).toBe(17_053);
+    expect(read.partial).toEqual([]);
+  });
+
+  test("marks the receipt partial at the page cap, covering fills up to the last one read", async () => {
+    const full = (n: number) => json(page(n * 2_000, 2_000, (i) => 2_000 + n * 2_000 + i));
+    const api = fakeApi(Array.from({ length: 20 }, (_, n) => full(n)));
+    const read = await readFills(ADDRESS, WINDOW, () => {}, api.effects);
+    expect(api.requests.length).toBe(20);
+    expect(read.partial).toEqual([{ kind: "page-limit", readUntilMs: 2_000 + 40_000 - 1 }]);
   });
 
   test("marks the receipt partial for even one unreadable fill", async () => {
     const api = fakeApi([json([rawFill(1, 5_000), { ...rawFill(2, 5_001), px: "bad" }])]);
-    const read = await readFills(ADDRESS, WINDOW, new Budget(RECEIPT_WEIGHT), () => {}, api.effects);
+    const read = await readFills(ADDRESS, WINDOW, () => {}, api.effects);
     expect(read.fills.length).toBe(1);
     expect(read.partial).toEqual([{ kind: "unreadable-fills", count: 1 }]);
   });
 
   test("retries a 5xx with backoff, then succeeds", async () => {
     const api = fakeApi([json({}, 502), new Error("network down"), json([rawFill(1, 5_000)])]);
-    const read = await readFills(ADDRESS, WINDOW, new Budget(RECEIPT_WEIGHT), () => {}, api.effects);
+    const read = await readFills(ADDRESS, WINDOW, () => {}, api.effects);
     expect(read.fills.length).toBe(1);
     expect(api.sleeps).toEqual([1_500, 3_000]);
   });
 
   test("waits a full minute after a 429", async () => {
     const api = fakeApi([json({}, 429), json([])]);
-    await readFills(ADDRESS, WINDOW, new Budget(RECEIPT_WEIGHT), () => {}, api.effects);
+    await readFills(ADDRESS, WINDOW, () => {}, api.effects);
     expect(api.sleeps).toEqual([60_000]);
   });
 
   test("gives up after three retries", async () => {
     const api = fakeApi([json({}, 500), json({}, 500), json({}, 500), json({}, 500)]);
-    await expect(readFills(ADDRESS, WINDOW, new Budget(RECEIPT_WEIGHT), () => {}, api.effects)).rejects.toThrow(
+    await expect(readFills(ADDRESS, WINDOW, () => {}, api.effects)).rejects.toThrow(
       ReadError,
     );
     expect(api.requests.length).toBe(4);
@@ -138,7 +152,7 @@ describe("readFills", () => {
 
   test("does not retry a 4xx other than 429", async () => {
     const api = fakeApi([json({}, 422)]);
-    await expect(readFills(ADDRESS, WINDOW, new Budget(RECEIPT_WEIGHT), () => {}, api.effects)).rejects.toThrow(
+    await expect(readFills(ADDRESS, WINDOW, () => {}, api.effects)).rejects.toThrow(
       "Hyperliquid answered 422",
     );
     expect(api.requests.length).toBe(1);
@@ -158,7 +172,7 @@ describe("readCandles", () => {
 
   test("lists a market as not priced when its candles are malformed", async () => {
     const api = fakeApi([json([{ t: 0 }])]);
-    const read = await readCandles([request("BTC")], new Budget(RECEIPT_WEIGHT), () => {}, api.effects);
+    const read = await readCandles([request("BTC")], new Budget(CANDLE_WEIGHT), () => {}, api.effects);
     expect(read.notPriced).toEqual(["BTC"]);
   });
 });
@@ -169,13 +183,13 @@ describe.runIf(import.meta.env["LIVE"] === "1")("live Hyperliquid API", () => {
   test("reads a day of real fills and prices them", async () => {
     const now = Date.now();
     const window = { ...requestedWindow(now), startMs: now - 24 * 60 * 60_000 };
-    const budget = new Budget(RECEIPT_WEIGHT);
-    const fills = await readFills(ADDRESS, window, budget, () => {}, browserEffects);
+    const budget = new Budget(CANDLE_WEIGHT);
+    const fills = await readFills(ADDRESS, window, () => {}, browserEffects);
     expect(fills.partial, "every fill parses").toEqual([]);
 
     const requests = planCandleRequests(fills.fills, now).slice(0, 1);
     const candles = await readCandles(requests, budget, () => {}, browserEffects);
     expect(candles.notPriced).toEqual([]);
-    expect(budget.spent).toBeLessThanOrEqual(RECEIPT_WEIGHT);
+    expect(budget.spent).toBeLessThanOrEqual(CANDLE_WEIGHT);
   }, 60_000);
 });

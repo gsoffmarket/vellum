@@ -29,8 +29,8 @@ export const strings = {
   requested: "Requested",
   observed: "Observed",
   generated: "Generated",
-  partialFillLimit: (from: string) =>
-    `Partial: Hyperliquid keeps only the 10,000 most recent fills, so this covers ${from} onwards.`,
+  partialPageLimit: (until: string) =>
+    `Partial: this wallet has more fills than Vellum reads in one receipt (about 40,000), so this covers fills up to ${until}.`,
   partialUnreadable: (count: number) =>
     `Partial: ${count} ${count === 1 ? "fill" : "fills"} could not be read and ${count === 1 ? "is" : "are"} left out. Please report this.`,
   noTrades: "No trades from this address in the last 30 days.",
@@ -111,7 +111,7 @@ export const strings = {
 
   cardKicker: "RECEIPT",
   cardFootnote: "Reported fees from public fills.",
-  cardPartialFillLimit: (from: string) => `latest 10,000 fills only, from ${from}`,
+  cardPartialPageLimit: (until: string) => `fills up to ${until} only`,
   cardPartialUnreadable: (count: number) => `${count} unreadable ${count === 1 ? "fill" : "fills"} left out`,
   cardFeeRate: "Effective fee rate",
   cardTakerShare: "Taker share",
