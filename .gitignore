@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .DS_Store
+
+# Local planning material and editor tooling, never committed
+notes/
+.claude/
