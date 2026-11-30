@@ -102,6 +102,18 @@ a {
   font-size: var(--text-body-sm);
 }
 
+.topbar__logo {
+  display: inline-flex;
+  color: var(--color-paper);
+}
+
+/* The lockup is drawn from brand/vellum-lockup.svg; its strokes follow the text colour. */
+.topbar__logo svg {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
 .topbar__meta {
   font-size: var(--text-caption);
   color: var(--color-paper);
