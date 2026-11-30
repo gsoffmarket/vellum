@@ -25,8 +25,8 @@ describe("describeReceipt", () => {
     expect(text.filledNotional).toBe("$120,008.00");
     expect(text.feeRate).toBe("4.5 bps");
     expect(text.takerShare).toBe("100%");
-    expect(text.statusLabel).toBe("Complete");
-    expect(text.lines.find((line) => line.label === "Fill-price spread")?.value).toBe("$8.00");
+    expect(text.statusLabel).toBe("All trades included");
+    expect(text.lines.find((line) => line.label === "Price spread within orders")?.value).toBe("$8.00");
   });
 
   test("hides the address when asked, and nothing else", () => {
@@ -46,7 +46,9 @@ describe("describeReceipt", () => {
     });
     const text = describeReceipt(partial, false);
     expect(text.isComplete).toBe(false);
-    expect(text.partialNotes).toEqual(["Partial: 2 fills could not be read and are left out. Please report this."]);
+    expect(text.partialNotes).toEqual([
+      "Some trades are missing. We couldn't read 2 trades, so they aren't counted. Please let us know on GitHub.",
+    ]);
   });
 });
 
@@ -63,12 +65,12 @@ describe("describeMovement", () => {
     };
     const text = describeMovement(movement);
     expect(text.lines[0]).toEqual({
-      label: "1–2 min after the fill",
-      value: "2.0 bps in favour",
-      note: "$60,000.00 of taker fills priced (50%)",
+      label: "1–2 minutes later",
+      value: "2.0 bps in their favour",
+      note: "Based on $60,000.00 of trades (50% of this wallet's instant trades)",
     });
     expect(text.lines[1]!.value).toBe("—");
-    expect(text.notPriced).toBe("Not priced: ETH");
+    expect(text.notPriced).toBe("No price data for: ETH");
   });
 });
 
