@@ -30,6 +30,11 @@ The official "Powered by Hyperliquid" badge sits on the black footer band in Hyp
 White colourway, exactly as supplied. Their trademark guidelines forbid recolouring or altering it, or
 combining it with the Vellum mark, so swap colourways from their brand kit rather than editing it.
 
+Token icons in the "By market" list are a second, deliberate exception. Each is that project's own
+logo, loaded from Hyperliquid's app at 20 px beside the ticker and never recoloured. They help people
+recognise markets at a glance, the ticker always carries the meaning, and a missing icon is simply
+left out.
+
 The page canvas and the footer are obsidian, so pulling to refresh or bouncing on mobile shows black at
 both ends instead of a white gap.
 
