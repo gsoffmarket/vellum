@@ -26,9 +26,12 @@ full-pill buttons, and one iridescent gradient used only as hero media. The numb
 No other colour appears in the interface: no red or green for losses or gains. Sign and words carry
 meaning.
 
-One exception: the official "Powered by Hyperliquid" badge in the footer keeps Hyper Foundation's own
-dark-teal colourway (HL800). Their trademark guidelines forbid recolouring or altering it, or combining
-it with the Vellum mark, so it is shown exactly as supplied, apart from the Vellum mark.
+The official "Powered by Hyperliquid" badge sits on the black footer band in Hyper Foundation's own
+White colourway, exactly as supplied. Their trademark guidelines forbid recolouring or altering it, or
+combining it with the Vellum mark, so swap colourways from their brand kit rather than editing it.
+
+The page canvas and the footer are obsidian, so pulling to refresh or bouncing on mobile shows black at
+both ends instead of a white gap.
 
 ## Type
 
