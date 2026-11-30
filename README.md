@@ -2,7 +2,7 @@
 
 **A receipt of the trading fees any Hyperliquid wallet paid over the last 30 days, for perp traders who want to know what trading actually costs them.**
 
-![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Runs in the browser](https://img.shields.io/badge/runs%20in-the%20browser-000000)
+[![CI](https://github.com/gsoffmarket/vellum/actions/workflows/ci.yml/badge.svg)](https://github.com/gsoffmarket/vellum/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-000000)](LICENSE) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Runs in the browser](https://img.shields.io/badge/runs%20in-the%20browser-000000)
 
 Paste a Hyperliquid address and Vellum prints the fees that wallet paid, net of rebates, with its
 effective fee rate, maker/taker split, builder fees and the markets they came from. A separate
@@ -91,7 +91,7 @@ flowchart LR
 Prerequisites: Node.js 24 and npm.
 
 ```bash
-git clone <this repository> vellum
+git clone https://github.com/gsoffmarket/vellum.git
 cd vellum
 npm ci
 npm run dev
@@ -161,4 +161,4 @@ Public on-chain data. Not financial advice.
 
 ## License
 
-Not yet chosen.
+[MIT](LICENSE)
