@@ -10,7 +10,7 @@ export const strings = {
   tagline: "for Hyperliquid™",
   heroTitle: "What did you pay to trade?",
   addressLabel: "Hyperliquid wallet address",
-  addressPlaceholder: "Paste any address, e.g. 0x1a2b…",
+  addressPlaceholder: "e.g. 0x1a2b…",
   print: "Get receipt",
   printing: "Working…",
   badAddress: "That doesn't look like a wallet address. It should start with 0x, followed by 40 letters and numbers.",
