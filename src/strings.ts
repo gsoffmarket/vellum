@@ -4,7 +4,7 @@
 /** strings holds the app's copy. */
 export const strings = {
   product: "Vellum",
-  tagline: "for Hyperliquid",
+  tagline: "for Hyperliquid\u2122",
   heroTitle: "What did you pay to trade?",
   addressLabel: "Hyperliquid address",
   addressPlaceholder: "0x…",
@@ -106,6 +106,10 @@ export const strings = {
   addressHidden: "Address hidden",
 
   footer: "Public on-chain data. Not financial advice. Not proof of any party's conduct.",
+  // Hyper Foundation's trademark guidelines ask for this attribution wherever the marks appear.
+  trademark:
+    "HYPERLIQUID and the blob logo are trademarks of Hyper Foundation. Vellum is independent and is not affiliated with or endorsed by Hyper Foundation.",
+  poweredBy: "Powered by Hyperliquid",
   linkMethodMismatch: (version: number) =>
     `This link was made with method ${version}. It has been recomputed with the current method.`,
 
