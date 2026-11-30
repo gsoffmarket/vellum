@@ -191,7 +191,7 @@ function fillStaticText(): void {
 function fileStem(state: Printed): string {
   const date = new Date(state.receipt.generatedMs).toISOString().slice(0, 10);
   const who = state.isAddressHidden ? "hidden" : shortAddress(state.receipt.address).replace("…", "-");
-  return `receipt-${who}-${date}`;
+  return `vellum-${who}-${date}`;
 }
 
 function save(blob: Blob, name: string): void {

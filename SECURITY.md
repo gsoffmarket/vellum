@@ -1,6 +1,6 @@
 # Security
 
-Receipt is a static site. It holds no secrets, stores no data and never asks for a wallet
+Vellum is a static site. It holds no secrets, stores no data and never asks for a wallet
 connection or a signature. It reads public data from Hyperliquid's Info API in the visitor's
 browser.
 

@@ -3,7 +3,7 @@
 
 /** strings holds the app's copy. */
 export const strings = {
-  product: "Receipt",
+  product: "Vellum",
   tagline: "for Hyperliquid",
   heroTitle: "What did you pay to trade?",
   addressLabel: "Hyperliquid address",

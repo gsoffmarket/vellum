@@ -1,10 +1,10 @@
-# Receipt for Hyperliquid
+# Vellum
 
 **A receipt of the trading fees any Hyperliquid wallet paid over the last 30 days, for perp traders who want to know what trading actually costs them.**
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Runs in the browser](https://img.shields.io/badge/runs%20in-the%20browser-000000)
 
-Paste a Hyperliquid address and Receipt prints the fees that wallet paid, net of rebates, with its
+Paste a Hyperliquid address and Vellum prints the fees that wallet paid, net of rebates, with its
 effective fee rate, maker/taker split, builder fees and the markets they came from. A separate
 section shows how price moved after the wallet's recent taker fills. Every receipt exports as a
 share card for X and as a data file that reproduces every number. It reads only public data,
@@ -23,7 +23,7 @@ in the browser, with no wallet connection.
 2. Fee tiers, maker rebates, builder-code fees and HIP-3 markets make a wallet's real fee rate hard to work out by hand.
 3. Wallet analytics usually ask you to connect a wallet or trust numbers you cannot check.
 
-Receipt answers the first question in seconds from public data, and ships the data file so anyone
+Vellum answers the first question in seconds from public data, and ships the data file so anyone
 can check the answer.
 
 ## How it works
@@ -91,8 +91,8 @@ flowchart LR
 Prerequisites: Node.js 24 and npm.
 
 ```bash
-git clone <this repository> receipt
-cd receipt
+git clone <this repository> vellum
+cd vellum
 npm ci
 npm run dev
 ```

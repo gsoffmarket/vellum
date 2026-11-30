@@ -1,6 +1,6 @@
 # Design system
 
-Receipt uses the **monopo saigon** style from Refero Styles as its design system:
+Vellum uses the **monopo saigon** style from Refero Styles as its design system:
 <https://styles.refero.design/style/3e52dd36-6ab1-48c6-bc40-47ef6d33abc2>.
 That page is the source of truth. This file records the tokens and rules the app depends on, so the
 build does not rely on the page staying online. The tokens live in code in `src/tokens.css`.
@@ -12,7 +12,7 @@ full-pill buttons, and one iridescent gradient used only as hero media. The numb
 
 ## Colour
 
-| Token | Value | Use in Receipt |
+| Token | Value | Use in Vellum |
 | --- | --- | --- |
 | `--color-obsidian` | `#000000` | Text, 1 px rules, borders on light surfaces, dark bands |
 | `--color-paper` | `#ffffff` | Canvas; text on dark bands |
@@ -28,7 +28,7 @@ meaning.
 
 ## Type
 
-The style's face is Roobert (commercial). Receipt ships its named substitute, Inter, under the SIL
+The style's face is Roobert (commercial). Vellum ships its named substitute, Inter, under the SIL
 Open Font License. Every number uses tabular figures.
 
 | Role | Size | Weight | Line height |

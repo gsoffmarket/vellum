@@ -8,7 +8,7 @@ import type { Fill, MarketLine, PriceMovement, Receipt, Window } from "./receipt
 /** dataFile builds the JSON document behind a receipt. Amounts are decimal strings in USDC. */
 export function dataFile(receipt: Receipt, movement: PriceMovement | null, fills: Fill[]): object {
   return {
-    product: "Receipt for Hyperliquid",
+    product: "Vellum",
     methodVersion: receipt.methodVersion,
     address: receipt.address,
     requested: window(receipt.requested),

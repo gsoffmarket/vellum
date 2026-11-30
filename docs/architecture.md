@@ -2,7 +2,7 @@
 
 ## Bird's-eye view
 
-Receipt turns one Hyperliquid address into a receipt of the trading fees it paid over the last
+Vellum turns one Hyperliquid address into a receipt of the trading fees it paid over the last
 30 days, plus a separate section on how price moved after its recent taker fills. Everything runs
 in the browser: it reads public data from Hyperliquid's Info API, computes the receipt in a pure
 core, and renders a page, a share card and a downloadable data file. There is no server, database
