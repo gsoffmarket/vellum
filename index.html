@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vellum: your Hyperliquid trading fees, explained</title>
+    <title>Vellum: your Hyperliquid™ trading fees, explained</title>
     <meta
       name="description"
       content="Paste a Hyperliquid address and get a receipt of the trading fees it paid over the last 30 days. Public data, no wallet connection."
@@ -58,7 +58,14 @@
     </header>
     <main class="receipt wrap" id="receipt" hidden></main>
     <footer class="footer">
-      <p class="caption wrap" data-text="footer"></p>
+      <div class="footer__inner wrap">
+        <!-- Official Hyper Foundation badge, unaltered (brand kit, HL800 colourway). Do not recolour or combine with the Vellum mark. -->
+        <a class="footer__badge" href="https://hyperliquid.xyz" rel="noopener noreferrer">
+          <img src="/third-party/powered-by-hyperliquid.svg" width="206" height="20" alt="" data-alt="poweredBy" />
+        </a>
+        <p class="caption" data-text="footer"></p>
+        <p class="caption" data-text="trademark"></p>
+      </div>
     </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>

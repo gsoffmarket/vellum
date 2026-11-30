@@ -175,6 +175,10 @@ function fillStaticText(): void {
     const value = strings[element.dataset["text"] as keyof typeof strings];
     if (typeof value === "string") element.textContent = value;
   }
+  for (const image of document.querySelectorAll<HTMLImageElement>("[data-alt]")) {
+    const value = strings[image.dataset["alt"] as keyof typeof strings];
+    if (typeof value === "string") image.alt = value;
+  }
   (document.getElementById("address") as HTMLInputElement).placeholder = strings.addressPlaceholder;
   const notes = document.getElementById("hero-notes")!;
   notes.replaceChildren(

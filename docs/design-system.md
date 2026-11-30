@@ -26,6 +26,10 @@ full-pill buttons, and one iridescent gradient used only as hero media. The numb
 No other colour appears in the interface: no red or green for losses or gains. Sign and words carry
 meaning.
 
+One exception: the official "Powered by Hyperliquid" badge in the footer keeps Hyper Foundation's own
+dark-teal colourway (HL800). Their trademark guidelines forbid recolouring or altering it, or combining
+it with the Vellum mark, so it is shown exactly as supplied, apart from the Vellum mark.
+
 ## Type
 
 The style's face is Roobert (commercial). Vellum ships its named substitute, Inter, under the SIL

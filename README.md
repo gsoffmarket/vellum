@@ -7,7 +7,7 @@
 
 # Vellum
 
-**A receipt of the trading fees any Hyperliquid wallet paid over the last 30 days, for perp traders who want to know what trading actually costs them.**
+**A receipt of the trading fees any Hyperliquid™ wallet paid over the last 30 days, for perp traders who want to know what trading actually costs them.**
 
 [![CI](https://github.com/gsoffmarket/vellum/actions/workflows/ci.yml/badge.svg)](https://github.com/gsoffmarket/vellum/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-000000)](LICENSE) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6) ![Runs in the browser](https://img.shields.io/badge/runs%20in-the%20browser-000000)
 
@@ -170,6 +170,9 @@ docs/
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
 
 Public on-chain data. Not financial advice.
+
+HYPERLIQUID and the blob logo are trademarks of Hyper Foundation. Vellum is independent and is not
+affiliated with or endorsed by Hyper Foundation.
 
 ## License
 
