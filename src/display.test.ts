@@ -5,6 +5,7 @@ import { parseE8 } from "./money";
 import { buildReceipt, requestedWindow, type Fill, type PriceMovement } from "./receipt";
 
 const NOW = Date.UTC(2026, 10, 30, 6);
+const plain = (coin: string) => ({ name: coin, iconUrl: null });
 const ADDRESS = "0x5c7fda770b4622ad5c98ca1693bd1e35035431eb";
 
 function fill(overrides: Partial<Fill>): Fill {
@@ -20,7 +21,7 @@ const receipt = buildReceipt({ address: ADDRESS, requested: requestedWindow(NOW)
 
 describe("describeReceipt", () => {
   test("shows the worked example as the page and card will", () => {
-    const text = describeReceipt(receipt, false);
+    const text = describeReceipt(receipt, false, plain);
     expect(text.headline).toBe("$54.00");
     expect(text.filledNotional).toBe("$120,008.00");
     expect(text.feeRate).toBe("4.5 bps");
@@ -29,9 +30,16 @@ describe("describeReceipt", () => {
     expect(text.lines.find((line) => line.label === "Price spread within orders")?.value).toBe("$8.00");
   });
 
+  test("lists each market with its label, icon and own fee rate", () => {
+    const text = describeReceipt(receipt, false, (coin) => ({ name: `${coin}-PERP`, iconUrl: `icon/${coin}` }));
+    expect(text.markets).toEqual([
+      { name: "BTC-PERP", iconUrl: "icon/BTC", notional: "$120,008.00", fees: "$54.00", feeRate: "4.5 bps" },
+    ]);
+  });
+
   test("hides the address when asked, and nothing else", () => {
-    const shown = describeReceipt(receipt, false);
-    const hidden = describeReceipt(receipt, true);
+    const shown = describeReceipt(receipt, false, plain);
+    const hidden = describeReceipt(receipt, true, plain);
     expect(hidden.address).toBe("Address hidden");
     expect({ ...hidden, address: shown.address }).toEqual(shown);
   });
@@ -44,7 +52,7 @@ describe("describeReceipt", () => {
       fills,
       partial: [{ kind: "unreadable-fills", count: 2 }],
     });
-    const text = describeReceipt(partial, false);
+    const text = describeReceipt(partial, false, plain);
     expect(text.isComplete).toBe(false);
     expect(text.partialNotes).toEqual([
       "Some trades are missing. We couldn't read 2 trades, so they aren't counted. Please let us know on GitHub.",

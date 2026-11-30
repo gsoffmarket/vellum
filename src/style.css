@@ -356,6 +356,26 @@ a {
   font-size: var(--text-caption);
 }
 
+.market {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+/* Token icons are the one place colour appears outside the hero: they are each project's own
+   logo, shown as Hyperliquid serves them, small and beside the ticker. See docs/design-system.md. */
+.market__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.market__icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .method {
   margin-top: var(--spacing-64);
   border-top: 1px solid var(--color-obsidian);
