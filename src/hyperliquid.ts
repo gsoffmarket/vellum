@@ -181,6 +181,60 @@ export async function readCandles(
   return { candles, notPriced };
 }
 
+/**
+ * readSpotNames maps spot market codes such as "@107" to pair names such as "HYPE/USDC". Names are
+ * only for display, so a failed read gives an empty map and the receipt shows the codes instead.
+ */
+export async function readSpotNames(effects: Effects = browserEffects): Promise<Map<string, string>> {
+  try {
+    return parseSpotNames(await post({ type: "spotMeta" }, null, () => 20, effects));
+  } catch (error) {
+    if (error instanceof ReadError || error instanceof ParseError) return new Map();
+    throw error;
+  }
+}
+
+/** parseSpotNames reads a spotMeta response into a map from market code to "BASE/QUOTE". */
+export function parseSpotNames(raw: unknown): Map<string, string> {
+  const { tokens, universe } = (raw ?? {}) as Record<string, unknown>;
+  if (!Array.isArray(tokens) || !Array.isArray(universe)) throw new ParseError("malformed spotMeta");
+  const tokenNames = new Map<number, string>();
+  for (const token of tokens) {
+    const { index, name } = (token ?? {}) as Record<string, unknown>;
+    if (typeof index === "number" && typeof name === "string") tokenNames.set(index, name);
+  }
+  const names = new Map<string, string>();
+  for (const pair of universe) {
+    const { name, tokens: pairTokens } = (pair ?? {}) as Record<string, unknown>;
+    if (typeof name !== "string" || !Array.isArray(pairTokens) || pairTokens.length !== 2) continue;
+    const base = tokenNames.get(pairTokens[0] as number);
+    const quote = tokenNames.get(pairTokens[1] as number);
+    if (base !== undefined && quote !== undefined) names.set(name, `${base}/${quote}`);
+  }
+  return names;
+}
+
+// Hyperliquid's own app serves one icon per market: "{coin}.svg" for perps and HIP-3 markets
+// ("xyz:GOLD"), "{token}_spot.svg" for spot tokens. It is not a documented API, so a missing icon
+// (which comes back as an HTML page) is simply not shown.
+const ICON_URL = "https://app.hyperliquid.xyz/coins";
+const ICON_NAME = /^[A-Za-z0-9:_-]{1,40}$/;
+
+/** MarketLabel is how a market is shown: its readable name and, when known, its icon. */
+export interface MarketLabel {
+  name: string;
+  iconUrl: string | null;
+}
+
+/** marketLabel names a market code for display, using spot names read from the API. */
+export function marketLabel(coin: string, spotNames: ReadonlyMap<string, string>): MarketLabel {
+  const isSpot = coin.startsWith("@") || coin.includes("/");
+  const name = spotNames.get(coin) ?? coin;
+  if (!isSpot) return { name, iconUrl: ICON_NAME.test(coin) ? `${ICON_URL}/${coin}.svg` : null };
+  const base = name.includes("/") ? name.split("/")[0]! : null;
+  return { name, iconUrl: base !== null && ICON_NAME.test(base) ? `${ICON_URL}/${base}_spot.svg` : null };
+}
+
 /** parseFill parses one raw fill exactly, or returns null if any field is missing or malformed. */
 export function parseFill(raw: unknown, address: string): Fill | null {
   if (typeof raw !== "object" || raw === null) return null;

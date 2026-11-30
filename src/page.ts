@@ -1,7 +1,7 @@
 // Renders the receipt page. Text from the API (coin names, addresses) only ever enters the DOM as
 // text nodes, never as HTML.
 
-import type { Line, MovementText, ReceiptText } from "./display";
+import type { Line, MarketRow, MovementText, ReceiptText } from "./display";
 import { strings } from "./strings";
 
 /** Actions are what the receipt's buttons do; main.ts supplies them. */
@@ -174,14 +174,34 @@ function markets(text: ReceiptText): HTMLElement {
           h(
             "tr",
             {},
-            h("th", { scope: "row" }, h("span", { class: "tag" }, market.coin)),
+            h("th", { scope: "row" }, marketName(market)),
             h("td", { class: "caption" }, market.notional),
-            h("td", {}, market.fees),
+            h("td", {}, market.fees, h("span", { class: "note" }, market.feeRate)),
           ),
         ),
       ),
     ),
   );
+}
+
+// marketName shows a market's icon, when Hyperliquid has one, beside its name. The icon is
+// decorative (the name is the label), and one that fails to load is removed rather than left broken.
+function marketName(market: MarketRow): HTMLElement {
+  // Every row keeps a 20 px slot, so tickers line up whether or not an icon loads.
+  const slot = h("span", { class: "market__icon" });
+  if (market.iconUrl !== null) {
+    const icon = h("img", {
+      src: market.iconUrl,
+      alt: "",
+      width: "20",
+      height: "20",
+      loading: "lazy",
+      referrerpolicy: "no-referrer",
+    });
+    icon.addEventListener("error", () => icon.remove());
+    slot.append(icon);
+  }
+  return h("span", { class: "market" }, slot, h("span", { class: "tag" }, market.name));
 }
 
 function movementSection(movement: MovementState): HTMLElement {

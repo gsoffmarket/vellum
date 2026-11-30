@@ -4,13 +4,16 @@ import {
   CANDLE_WEIGHT,
   ReadError,
   browserEffects,
+  marketLabel,
   parseAddress,
+  parseSpotNames,
   parseFill,
   readCandles,
   readFills,
   type Effects,
 } from "./hyperliquid";
 import { planCandleRequests, requestedWindow } from "./receipt";
+import spotMeta from "./fixtures/spot-meta.json";
 
 const ADDRESS = "0x5c7fda770b4622ad5c98ca1693bd1e35035431eb";
 const WINDOW = { startMs: 1_000, endMs: 10_000_000 };
@@ -76,6 +79,33 @@ describe("parseFill", () => {
   test("treats a liquidation of another wallet as not the wallet's own", () => {
     const fill = parseFill({ ...rawFill(1, 5_000), liquidation: { liquidatedUser: "0xabc" } }, ADDRESS);
     expect(fill?.isOwnLiquidation).toBe(false);
+  });
+});
+
+describe("spot names and market labels", () => {
+  // spot-meta.json is a trimmed spotMeta response captured on 30 Nov 2026.
+  const names = parseSpotNames(spotMeta);
+
+  test("maps spot codes to pair names", () => {
+    expect(names.get("@107")).toBe("HYPE/USDC");
+    expect(names.get("@334")).toBe("KNTQ/USDC");
+    expect(names.get("PURR/USDC")).toBe("PURR/USDC");
+  });
+
+  test.each([
+    ["BTC", "BTC", "https://app.hyperliquid.xyz/coins/BTC.svg"],
+    ["xyz:GOLD", "xyz:GOLD", "https://app.hyperliquid.xyz/coins/xyz:GOLD.svg"],
+    ["@107", "HYPE/USDC", "https://app.hyperliquid.xyz/coins/HYPE_spot.svg"],
+    ["PURR/USDC", "PURR/USDC", "https://app.hyperliquid.xyz/coins/PURR_spot.svg"],
+    ["@99999", "@99999", null],
+    ["BAD/NAME<x>", "BAD/NAME<x>", "https://app.hyperliquid.xyz/coins/BAD_spot.svg"],
+    ["<script>", "<script>", null],
+  ])("labels %s as %s with icon %s", (coin, name, iconUrl) => {
+    expect(marketLabel(coin, names)).toEqual({ name, iconUrl });
+  });
+
+  test("refuses a spotMeta response without tokens or universe", () => {
+    expect(() => parseSpotNames({})).toThrow();
   });
 });
 

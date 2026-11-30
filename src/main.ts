@@ -5,8 +5,19 @@ import "@fontsource-variable/inter";
 import "./style.css";
 import { drawCard } from "./card";
 import { dataFile } from "./datafile";
-import { describeMovement, describeReceipt, shortAddress } from "./display";
-import { Budget, CANDLE_WEIGHT, ReadError, browserEffects, parseAddress, readCandles, readFills, type Effects } from "./hyperliquid";
+import { describeMovement, describeReceipt, shortAddress, type Labeller } from "./display";
+import {
+  Budget,
+  CANDLE_WEIGHT,
+  ReadError,
+  browserEffects,
+  marketLabel,
+  parseAddress,
+  readCandles,
+  readFills,
+  readSpotNames,
+  type Effects,
+} from "./hyperliquid";
 import { renderError, renderProgress, renderReceipt, setNotice, setPrinting, showFieldError, type Actions, type MovementState } from "./page";
 import {
   METHOD_VERSION,
@@ -28,6 +39,7 @@ interface Printed {
   movement: PriceMovement | null;
   movementState: MovementState;
   isAddressHidden: boolean;
+  labelOf: Labeller;
 }
 
 let printed: Printed | null = null;
@@ -73,6 +85,8 @@ async function print(address: string, requested: Window, linkNotice: string | nu
 
   try {
     renderProgress(steps, null);
+    // Spot names are only for display; they load alongside the fills and never block the receipt.
+    const spotNames = readSpotNames(effects);
     const read = await readFills(
       address,
       requested,
@@ -87,12 +101,14 @@ async function print(address: string, requested: Window, linkNotice: string | nu
 
     const receipt = buildReceipt({ address, requested, generatedMs: Date.now(), fills: read.fills, partial: read.partial });
     const plan = planCandleRequests(read.fills, Date.now());
+    const names = await spotNames;
     printed = {
       receipt,
       fills: read.fills,
       movement: null,
       movementState: { kind: "loading", label: strings.pricing(plan.length) },
       isAddressHidden: false,
+      labelOf: (coin) => marketLabel(coin, names),
     };
     draw();
     setPrinting(false);
@@ -114,13 +130,13 @@ async function print(address: string, requested: Window, linkNotice: string | nu
 
 function draw(): void {
   if (printed === null) return;
-  renderReceipt(describeReceipt(printed.receipt, printed.isAddressHidden), printed.movementState, printed.isAddressHidden, actions);
+  renderReceipt(describeReceipt(printed.receipt, printed.isAddressHidden, printed.labelOf), printed.movementState, printed.isAddressHidden, actions);
 }
 
 const actions: Actions = {
   downloadCard: () => {
     if (printed === null) return;
-    const text = describeReceipt(printed.receipt, printed.isAddressHidden);
+    const text = describeReceipt(printed.receipt, printed.isAddressHidden, printed.labelOf);
     void drawCard(text, location.host).then((blob) => save(blob, `${fileStem(printed!)}.png`));
   },
   downloadData: () => {

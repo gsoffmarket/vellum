@@ -1,7 +1,7 @@
 // The receipt as words and formatted numbers. The page, the share card and nothing else read from
 // here, so the two can never show different numbers for the same receipt.
 
-import { E8, E16, formatBps, formatUsd, roundToCents, toDecimal } from "./money";
+import { E8, E16, formatBps, formatUsd, ratio, roundToCents, toDecimal } from "./money";
 import type { MarketLine, PriceMovement, Receipt, Window } from "./receipt";
 import { strings } from "./strings";
 
@@ -29,14 +29,26 @@ export interface ReceiptText {
   headlineNote: string | null;
   isEmpty: boolean;
   lines: Line[];
-  markets: { coin: string; fees: string; notional: string }[];
+  markets: MarketRow[];
   filledNotional: string;
   feeRate: string;
   takerShare: string;
 }
 
+/** MarketRow is one line of the "By market" list. */
+export interface MarketRow {
+  name: string;
+  iconUrl: string | null;
+  notional: string;
+  fees: string;
+  feeRate: string;
+}
+
+/** Labeller names a market code for display, with an icon when one is known. */
+export type Labeller = (coin: string) => { name: string; iconUrl: string | null };
+
 /** describeReceipt turns a receipt into the words and numbers the page and the card show. */
-export function describeReceipt(receipt: Receipt, isAddressHidden: boolean): ReceiptText {
+export function describeReceipt(receipt: Receipt, isAddressHidden: boolean, labelOf: Labeller): ReceiptText {
   const isComplete = receipt.partial.length === 0;
   const totalNotional = receipt.takerNotional + receipt.makerNotional;
 
@@ -73,9 +85,9 @@ export function describeReceipt(receipt: Receipt, isAddressHidden: boolean): Rec
     });
   }
 
-  const markets = receipt.markets.map(describeMarket);
+  const markets = receipt.markets.map((line) => describeMarket(line, labelOf(line.coin)));
   if (receipt.otherMarkets !== null) {
-    markets.push({ ...describeMarket(receipt.otherMarkets), coin: strings.otherMarkets });
+    markets.push(describeMarket(receipt.otherMarkets, { name: strings.otherMarkets, iconUrl: null }));
   }
 
   return {
@@ -141,8 +153,16 @@ export function shortAddress(address: string): string {
   return address.startsWith("0x") && address.length === 42 ? `${address.slice(0, 6)}…${address.slice(-4)}` : address;
 }
 
-function describeMarket(line: MarketLine): { coin: string; fees: string; notional: string } {
-  return { coin: line.coin, fees: usd(line.fees, E8), notional: usd(line.takerNotional + line.makerNotional, E16) };
+function describeMarket(line: MarketLine, label: { name: string; iconUrl: string | null }): MarketRow {
+  const notional = line.takerNotional + line.makerNotional;
+  return {
+    name: label.name,
+    iconUrl: label.iconUrl,
+    notional: usd(notional, E16),
+    fees: usd(line.fees, E8),
+    // Fees are E8 and notional E16, so fees move to E16 before dividing.
+    feeRate: notional === 0n ? strings.notTraded : formatBps(ratio(line.fees * E8, notional)),
+  };
 }
 
 function usd(value: bigint, scale: bigint): string {

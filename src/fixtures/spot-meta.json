@@ -1,0 +1,61 @@
+{
+ "tokens": [
+  {
+   "name": "USDC",
+   "index": 0,
+   "szDecimals": 8,
+   "weiDecimals": 8,
+   "isCanonical": true
+  },
+  {
+   "name": "PURR",
+   "index": 1,
+   "szDecimals": 0,
+   "weiDecimals": 5,
+   "isCanonical": true
+  },
+  {
+   "name": "KNTQ",
+   "index": 124,
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "isCanonical": false
+  },
+  {
+   "name": "HYPE",
+   "index": 150,
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "isCanonical": false
+  }
+ ],
+ "universe": [
+  {
+   "tokens": [
+    1,
+    0
+   ],
+   "name": "PURR/USDC",
+   "index": 0,
+   "isCanonical": true
+  },
+  {
+   "tokens": [
+    150,
+    0
+   ],
+   "name": "@107",
+   "index": 107,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    124,
+    0
+   ],
+   "name": "@334",
+   "index": 334,
+   "isCanonical": false
+  }
+ ]
+}
