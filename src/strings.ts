@@ -110,6 +110,7 @@ export const strings = {
   trademark:
     "HYPERLIQUID and the blob logo are trademarks of Hyper Foundation. Vellum is independent and is not affiliated with or endorsed by Hyper Foundation.",
   poweredBy: "Powered by Hyperliquid",
+  sourceOnGitHub: "Vellum source code on GitHub",
   linkMethodMismatch: (version: number) =>
     `This link was made with method ${version}. It has been recomputed with the current method.`,
 

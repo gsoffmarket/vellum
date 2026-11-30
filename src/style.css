@@ -117,6 +117,28 @@ a {
   width: auto;
 }
 
+.topbar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+/* A 32 px hit area around a 20 px glyph meets WCAG 2.2's 24 px minimum target size. */
+.topbar__github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-paper);
+  opacity: 0.8;
+  transition: opacity var(--duration-fade) ease;
+}
+
+.topbar__github:hover {
+  opacity: 1;
+}
+
 .topbar__meta {
   font-size: var(--text-caption);
   color: var(--color-paper);
