@@ -46,7 +46,11 @@ export function describeReceipt(receipt: Receipt, isAddressHidden: boolean): Rec
       value: usd(totalNotional, E16),
       note: strings.takerMaker(usd(receipt.takerNotional, E16), usd(receipt.makerNotional, E16)),
     },
-    { label: strings.feeRate, value: receipt.feeRate === null ? strings.notTraded : formatBps(receipt.feeRate) },
+    {
+      label: strings.feeRate,
+      value: receipt.feeRate === null ? strings.notTraded : formatBps(receipt.feeRate),
+      note: strings.feeRateNote,
+    },
     { label: strings.builderFees, value: usd(receipt.builderFees, E8), note: strings.builderFeesNote },
   ];
   for (const other of receipt.otherFees) {
