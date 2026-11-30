@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { E8, E16, ParseError, formatBps, formatUsd, parseE8, ratio, roundToCents } from "./money";
+import { E8, E16, ParseError, formatBps, formatUsd, parseE8, ratio, roundToCents, toDecimal } from "./money";
 
 describe("parseE8", () => {
   test.each([
@@ -33,6 +33,22 @@ describe("roundToCents", () => {
   });
 });
 
+describe("toDecimal", () => {
+  test.each([
+    ["-0.000069", E8],
+    ["60444", E8],
+    ["0.16424815", E8],
+    ["0", E8],
+  ])("round-trips %s at E8", (text, scale) => {
+    expect(toDecimal(parseE8(text), scale)).toBe(text);
+  });
+
+  test("writes an E16 product exactly", () => {
+    expect(toDecimal(parseE8("60010") * parseE8("0.8"), E16)).toBe("48008");
+    expect(toDecimal(parseE8("0.00000001") * parseE8("0.00000001"), E16)).toBe("0.0000000000000001");
+  });
+});
+
 describe("formatUsd", () => {
   test.each([
     [481_240n, "$4,812.40"],
@@ -53,6 +69,10 @@ describe("ratio and formatBps", () => {
 
   test("keeps the sign of a negative ratio", () => {
     expect(formatBps(ratio(-15n, 10_000n))).toBe("−15.0 bps");
+  });
+
+  test("shows two decimals below 1 bp, so a tiny rebate never reads as -0.0", () => {
+    expect(formatBps(ratio(-3n, 1_000_000n))).toBe("−0.03 bps");
   });
 
   test("refuses a zero denominator", () => {

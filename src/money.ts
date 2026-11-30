@@ -38,6 +38,15 @@ export function roundToCents(value: bigint, scale: bigint): bigint {
   return value < 0n ? -cents : cents;
 }
 
+/** toDecimal writes a value held at the given scale as an exact decimal string, such as "-0.000069". */
+export function toDecimal(value: bigint, scale: bigint): string {
+  const places = scale.toString().length - 1;
+  const magnitude = value < 0n ? -value : value;
+  const whole = magnitude / scale;
+  const fraction = (magnitude % scale).toString().padStart(places, "0").replace(/0+$/, "");
+  return `${value < 0n ? "-" : ""}${whole}${fraction === "" ? "" : `.${fraction}`}`;
+}
+
 /** formatUsd formats whole cents as "$4,812.40" or "−$1,203.55" (with a true minus sign). */
 export function formatUsd(cents: bigint): string {
   const magnitude = cents < 0n ? -cents : cents;
@@ -56,9 +65,11 @@ export function ratio(numerator: bigint, denominator: bigint): number {
   return Number((numerator * precision) / denominator) / Number(precision);
 }
 
-/** formatBps formats a ratio as basis points with one decimal, such as "4.5 bps". */
+/** formatBps formats a ratio as basis points: one decimal, or two below 1 bp, such as "4.5 bps". */
 export function formatBps(value: number): string {
   const bps = value * 10_000;
-  const shown = bps.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  // Rebate-heavy wallets sit near zero, where one decimal would print a meaningless "-0.0".
+  const places = Math.abs(bps) < 1 ? 2 : 1;
+  const shown = bps.toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
   return `${shown.replace("-", "−")} bps`;
 }
