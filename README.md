@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/vellum-lockup-white.svg">
+    <img src="brand/vellum-lockup.svg" alt="Vellum" width="240">
+  </picture>
+</p>
+
 # Vellum
 
 **A receipt of the trading fees any Hyperliquid wallet paid over the last 30 days, for perp traders who want to know what trading actually costs them.**
@@ -145,6 +152,8 @@ src/
   strings.ts            every user-facing string
   main.ts               wiring
   tokens.css style.css  design system
+brand/                  logo, mark, favicon and X avatar (SVG sources, avatar PNG)
+public/favicon.svg      the favicon served with the site
   fixtures/             real API responses used by the tests
 docs/
   architecture.md       codemap, invariants, limits and decisions
