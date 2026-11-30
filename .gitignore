@@ -5,3 +5,5 @@ dist/
 # Local planning material and editor tooling, never committed
 notes/
 .claude/
+.vercel
+.env*

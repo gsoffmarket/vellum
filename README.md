@@ -10,6 +10,8 @@ section shows how price moved after the wallet's recent taker fills. Every recei
 share card for X and as a data file that reproduces every number. It reads only public data,
 in the browser, with no wallet connection.
 
+**Live:** <https://vellum-chi-nine.vercel.app>
+
 ## What it is
 
 - A single-page web app: one address in, one receipt out.
@@ -113,6 +115,7 @@ Open the printed local URL and paste any Hyperliquid address.
 | Environment | How |
 | --- | --- |
 | Laptop | `npm run dev` |
+| Vercel | Push to `main`: the connected Vercel project builds and deploys it |
 | Any static host | `npm run build`, then upload `dist/` |
 | Server or VPS | `npm run build`, then serve `dist/` with any web server |
 
