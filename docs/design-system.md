@@ -62,6 +62,9 @@ Never above weight 400 at 45 px or larger.
   element gap 14 px, card padding 34 px.
 - Motion: `cubic-bezier(0.19, 1, 0.22, 1)` at 0.8 s for glides, `ease` 0.4 s for colour and opacity.
   Under `prefers-reduced-motion` everything becomes an instant change.
+- Landing hero: the liquid field is three blurred colour pools (oxblood, amber, sage) on their own
+  23, 29 and 37 s loops, transforms only. On load the headline rises word by word (0.12 s apart),
+  then the address form (0.9 s) and the notes (1.15 s) glide in.
 
 ## Components
 
