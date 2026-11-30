@@ -168,6 +168,14 @@ describe("fees on captured fills", () => {
     expect(receipt.isMostlyMaker).toBe(true);
   });
 
+  test("ranks a market by the size of its fees, so rebate markets stay visible", () => {
+    const receipt = receiptOf([
+      fill({ coin: "ETH", fee: parseE8("1"), tradeId: "1" }),
+      fill({ coin: "BTC", fee: parseE8("-40"), isTaker: false, tradeId: "2" }),
+    ]);
+    expect(receipt.markets.map((market) => market.coin)).toEqual(["BTC", "ETH"]);
+  });
+
   test("leaves rates empty when nothing traded", () => {
     const receipt = receiptOf([]);
     expect(receipt.feeRate).toBeNull();

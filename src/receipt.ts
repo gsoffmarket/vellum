@@ -357,9 +357,10 @@ function sumMarkets(lines: MarketLine[]): MarketLine {
   return total;
 }
 
+// Markets rank by the size of their fees, paid or earned, so a maker's rebate markets stay visible.
 function byFeesThenNotional(a: MarketLine, b: MarketLine): number {
   return (
-    compareDescending(a.fees, b.fees) ||
+    compareDescending(magnitude(a.fees), magnitude(b.fees)) ||
     compareDescending(a.takerNotional + a.makerNotional, b.takerNotional + b.makerNotional) ||
     a.coin.localeCompare(b.coin)
   );
@@ -367,6 +368,10 @@ function byFeesThenNotional(a: MarketLine, b: MarketLine): number {
 
 function compareDescending(a: bigint, b: bigint): number {
   return a === b ? 0 : a > b ? -1 : 1;
+}
+
+function magnitude(value: bigint): bigint {
+  return value < 0n ? -value : value;
 }
 
 function floorToMinute(timeMs: number): number {
