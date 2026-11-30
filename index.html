@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Receipt for Hyperliquid: your trading fees, explained</title>
+    <meta
+      name="description"
+      content="Paste a Hyperliquid address and get a receipt of the trading fees it paid over the last 30 days. Public data, no wallet connection."
+    />
+    <meta name="referrer" content="no-referrer" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__field" aria-hidden="true"></div>
+      <nav class="topbar wrap" aria-label="Site">
+        <span data-text="product"></span>
+        <span class="topbar__meta" data-text="tagline"></span>
+      </nav>
+      <div class="hero__body wrap">
+        <h1 class="hero__title" data-text="heroTitle"></h1>
+        <form class="lookup" id="lookup" novalidate>
+          <label class="lookup__label" for="address" data-text="addressLabel"></label>
+          <div class="lookup__row">
+            <input
+              class="lookup__input"
+              id="address"
+              name="address"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              inputmode="text"
+              aria-describedby="address-error"
+            />
+            <button class="pill pill--on-dark" id="print" type="submit" data-text="print"></button>
+          </div>
+          <p class="lookup__error" id="address-error" role="alert"></p>
+        </form>
+        <ul class="hero__notes" id="hero-notes"></ul>
+      </div>
+    </header>
+    <main class="receipt wrap" id="receipt" hidden></main>
+    <footer class="footer">
+      <p class="caption wrap" data-text="footer"></p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

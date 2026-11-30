@@ -1,0 +1,51 @@
+/* Design tokens from the monopo saigon style (Refero). See docs/design-system.md. */
+:root {
+  --color-obsidian: #000000;
+  --color-paper: #ffffff;
+  --color-inkstone: #181818;
+  --color-felt-gray: #6d6d6d;
+  --color-slate-pill: #636363;
+  --color-ash-mist: #9a9a9a;
+  --color-pewter: #808080;
+  --color-on-dark-line: rgb(255 255 255 / 0.3);
+  --gradient-iridescent-fade: linear-gradient(90deg, rgb(160 224 171), rgb(255 172 46) 50%, rgb(165 45 37));
+  --iridescent-sage: rgb(160 224 171);
+  --iridescent-amber: rgb(255 172 46);
+  --iridescent-oxblood: rgb(165 45 37);
+
+  /* Roobert is the style's face; Inter is its named open substitute. */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-caption: 12px;
+  --leading-caption: 1.19;
+  --text-body-sm: 16px;
+  --leading-body-sm: 1.15;
+  --text-body: 18px;
+  --leading-body: 1.21;
+  --text-subheading: 39px;
+  --leading-subheading: 1.19;
+  --text-heading: 78px;
+  --leading-heading: 1.1;
+  --text-heading-lg: 94px;
+  --leading-heading-lg: 0.76;
+
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-28: 28px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-152: 152px;
+
+  --page-max-width: 1078px;
+  --section-gap: 46px;
+  --element-gap: 14px;
+  --card-padding: 34px;
+
+  --radius-pill: 75px;
+  --radius-none: 0px;
+
+  --ease-glide: cubic-bezier(0.19, 1, 0.22, 1);
+  --duration-glide: 0.8s;
+  --duration-fade: 0.4s;
+}
