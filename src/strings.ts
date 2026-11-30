@@ -15,9 +15,8 @@ export const strings = {
   printing: "Working…",
   badAddress: "That doesn't look like a wallet address. It should start with 0x, followed by 40 letters and numbers.",
   heroNotes: [
-    "See how much any Hyperliquid wallet paid in trading fees over the last 30 days.",
-    "Find out how much it traded, its average fee rate, and which markets cost the most.",
-    "Read-only. No wallet connection, no sign-up. It uses public data, and you can download every number to check it.",
+    "Paste any wallet address to see every trading fee it paid in the last 30 days, itemised like a receipt.",
+    "Read-only. No wallet connection, no sign-up.",
   ],
 
   readingFills: (count: number) => `Loading trades… ${count.toLocaleString("en-US")} found so far`,
