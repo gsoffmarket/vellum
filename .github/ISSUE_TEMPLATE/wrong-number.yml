@@ -1,0 +1,19 @@
+name: A number looks wrong
+description: A receipt shows a figure that does not match Hyperliquid or its data file.
+body:
+  - type: input
+    id: method
+    attributes:
+      label: Method version on the receipt
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Which line, what it showed, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Relevant rows from the data file (optional; remove anything you do not want public)
