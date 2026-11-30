@@ -6,7 +6,7 @@ import "./style.css";
 import { drawCard } from "./card";
 import { dataFile } from "./datafile";
 import { describeMovement, describeReceipt, shortAddress } from "./display";
-import { Budget, RECEIPT_WEIGHT, ReadError, browserEffects, parseAddress, readCandles, readFills, type Effects } from "./hyperliquid";
+import { Budget, CANDLE_WEIGHT, ReadError, browserEffects, parseAddress, readCandles, readFills, type Effects } from "./hyperliquid";
 import { renderError, renderProgress, renderReceipt, setNotice, setPrinting, showFieldError, type Actions, type MovementState } from "./page";
 import {
   METHOD_VERSION,
@@ -72,12 +72,10 @@ async function print(address: string, requested: Window, linkNotice: string | nu
   };
 
   try {
-    const budget = new Budget(RECEIPT_WEIGHT);
     renderProgress(steps, null);
     const read = await readFills(
       address,
       requested,
-      budget,
       (count) => {
         if (run !== latestRun) return;
         steps[0] = strings.readingFills(count);
@@ -100,7 +98,7 @@ async function print(address: string, requested: Window, linkNotice: string | nu
     setPrinting(false);
     if (linkNotice !== null) setNotice(linkNotice);
 
-    const candles = await readCandles(plan, budget, () => {}, effects);
+    const candles = await readCandles(plan, new Budget(CANDLE_WEIGHT), () => {}, effects);
     if (run !== latestRun || printed === null) return;
     const movement = measureMovement(read.fills, candles.candles, candles.notPriced);
     printed.movement = movement;

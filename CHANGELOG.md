@@ -10,3 +10,9 @@ Method 1.
 - Recent price movement after taker fills at 1–2 and 5–6 minutes, from 1-minute candle opens.
 - Complete or Partial status with reasons, on the page and the share card.
 - Share card, JSON data file, shared links with a frozen window, and a hide-address toggle.
+
+Fixed before release:
+
+- Wallets with more than 10,000 fills were cut short and marked partial from the wrong end, because
+  the docs' 10,000-fill limit is not enforced by the API. Vellum now reads every fill, up to about
+  40,000, and a partial receipt says up to which fill it covers.

@@ -2,24 +2,29 @@
 //
 // Responses are parsed into exact core types here, at the boundary, and nowhere else. Limits and
 // weights follow the API docs (Info endpoint and rate limits pages): at most 2,000 fills per
-// response, only the 10,000 most recent fills, only the 5,000 most recent candles, and 1,200 request
-// weight per minute per IP. If any of those change, update FILL_LIMIT, PAGE_SIZE and the weights here.
+// response, only the 5,000 most recent candles, and 1,200 request weight per minute per IP. If any
+// of those change, update PAGE_SIZE and the weights here.
+//
+// The docs also say only the 10,000 most recent fills are available. The API does not enforce that
+// for userFillsByTime: on 30 Nov 2026 it returned 17,053 fills for one 30-day window, back to the
+// window's start. So fills are read until the API runs out, and only the page cap below can make a
+// receipt partial.
 
 import { ParseError, parseE8 } from "./money";
 import type { Candle, CandleRequest, Fill, PartialReason, Window } from "./receipt";
 
 const API_URL = "https://api.hyperliquid.xyz/info";
 const PAGE_SIZE = 2_000;
-const FILL_LIMIT = 10_000;
-// Six pages would do for 10,000 fills; overlapping page edges can add a few more.
-const MAX_PAGES = 8;
+// 20 pages is about 40,000 fills; at up to 120 weight a page, reading them takes about two minutes
+// of the per-IP budget, which is as long as anyone should wait for a receipt.
+const MAX_PAGES = 20;
 const TIMEOUT_MS = 10_000;
 const RETRIES = 3;
 const BACKOFF_MS = 1_000;
 const RATE_LIMIT_WAIT_MS = 60_000;
 
-/** RECEIPT_WEIGHT is the request weight one receipt may spend, of 1,200 a minute per IP. */
-export const RECEIPT_WEIGHT = 1_000;
+/** CANDLE_WEIGHT is the request weight the price-movement section may spend, of 1,200 a minute per IP. */
+export const CANDLE_WEIGHT = 600;
 
 /** Effects are the outside-world calls the adapter makes, injected so tests can replace them. */
 export interface Effects {
@@ -40,7 +45,7 @@ export class ReadError extends Error {
   override name = "ReadError";
 }
 
-/** Budget tracks request weight spent by one receipt. */
+/** Budget tracks request weight spent on one receipt's candles. */
 export class Budget {
   #spent = 0;
 
@@ -84,18 +89,18 @@ export interface FillRead {
 export async function readFills(
   address: string,
   window: Window,
-  budget: Budget,
   onPage: (fillsSoFar: number) => void,
   effects: Effects = browserEffects,
 ): Promise<FillRead> {
   const byKey = new Map<string, Fill>();
   let unreadable = 0;
   let startTime = window.startMs;
+  let isExhausted = false;
 
   for (let page = 0; page < MAX_PAGES; page++) {
     const raw = await post(
       { type: "userFillsByTime", user: address, startTime, endTime: window.endMs, aggregateByTime: false },
-      budget,
+      null,
       (items) => 20 + Math.ceil(items / 20),
       effects,
     );
@@ -116,13 +121,20 @@ export async function readFills(
       added += 1;
     }
     onPage(byKey.size);
-    if (raw.length < PAGE_SIZE || added === 0) break;
+    if (raw.length < PAGE_SIZE) {
+      isExhausted = true;
+      break;
+    }
+    // A full page of fills all seen before means more than a page shares one timestamp; paging by
+    // time cannot get past it, so stop and say the receipt ends there.
+    if (added === 0) break;
     startTime = lastTime;
   }
 
   const fills = [...byKey.values()].sort((a, b) => a.timeMs - b.timeMs);
   const partial: PartialReason[] = [];
-  if (fills.length >= FILL_LIMIT) partial.push({ kind: "fill-limit", oldestMs: fills[0]!.timeMs });
+  // Pages are read oldest first, so stopping early leaves out the newest fills.
+  if (!isExhausted) partial.push({ kind: "page-limit", readUntilMs: fills.at(-1)?.timeMs ?? window.startMs });
   // Unreadable fills could hide any amount, so even one makes the receipt partial.
   if (unreadable > 0) partial.push({ kind: "unreadable-fills", count: unreadable });
   return { fills, partial };
@@ -234,10 +246,11 @@ export function parseCandles(raw: unknown): Candle[] {
 
 // post sends one Info request. It retries timeouts, 429 and 5xx up to RETRIES times with
 // exponential backoff and jitter, waiting a full minute after a 429 because the limit is per minute.
-// The weight function turns the number of items returned into the request weight spent.
+// The weight function turns the number of items returned into the weight spent from the budget;
+// fills are read without one, since the fee receipt needs every page.
 async function post(
   body: object,
-  budget: Budget,
+  budget: Budget | null,
   weight: (items: number) => number,
   effects: Effects,
 ): Promise<unknown> {
@@ -253,10 +266,10 @@ async function post(
       status = response.status;
       if (response.ok) {
         const parsed: unknown = await response.json();
-        budget.spend(weight(Array.isArray(parsed) ? parsed.length : 0));
+        budget?.spend(weight(Array.isArray(parsed) ? parsed.length : 0));
         return parsed;
       }
-      budget.spend(weight(0));
+      budget?.spend(weight(0));
       if (status !== 429 && status < 500) throw new ReadError(`Hyperliquid answered ${status}`);
     } catch (error) {
       if (error instanceof ReadError) throw error;

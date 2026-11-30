@@ -188,16 +188,16 @@ describe("receipt invariants", () => {
     expect(() => receiptOf([fill({}), fill({})])).toThrow(/counted twice/);
   });
 
-  test("observed window starts at the oldest fill when the fill limit was hit", () => {
-    const oldest = NOW - 5 * 24 * 60 * MINUTE;
+  test("observed window ends at the last fill read when the page cap was hit", () => {
+    const last = NOW - 5 * 24 * 60 * MINUTE;
     const receipt = buildReceipt({
       address: "0x0",
       requested: requestedWindow(NOW),
       generatedMs: NOW,
-      fills: [fill({ timeMs: oldest })],
-      partial: [{ kind: "fill-limit", oldestMs: oldest }],
+      fills: [fill({ timeMs: last })],
+      partial: [{ kind: "page-limit", readUntilMs: last }],
     });
-    expect(receipt.observed.startMs).toBe(oldest);
+    expect(receipt.observed).toEqual({ startMs: requestedWindow(NOW).startMs, endMs: last });
   });
 });
 
