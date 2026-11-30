@@ -18,9 +18,7 @@ export const strings = {
   ],
 
   readingFills: (count: number) => `Reading fills… ${count.toLocaleString("en-US")} so far`,
-  readFills: (count: number) => `Read ${count.toLocaleString("en-US")} fills`,
   pricing: (markets: number) => `Pricing recent taker fills in ${markets} ${markets === 1 ? "market" : "markets"}…`,
-  priced: "Recent price movement measured",
   readFailed: "Hyperliquid's API didn't answer. Nothing was printed. Try again in a minute.",
   rateLimited: "Hyperliquid asks us to wait a minute between large requests. Resuming shortly.",
 
@@ -68,7 +66,6 @@ export const strings = {
     "How price moved after this wallet's taker fills. Hyperliquid keeps only about 3.5 days of 1-minute prices, so this covers that recent period only. It is price movement, not money lost, and it cannot show effects that last milliseconds.",
   movementPeriod: (period: string) => `Taker fills priced: ${period}`,
   movementNone: "No taker fills in the period Hyperliquid's prices still cover.",
-  movementLoading: "Measuring…",
   horizon: (minutes: number) => `${minutes}–${minutes + 1} min after the fill`,
   movementValue: (bps: string) => `${bps} against`,
   movementValueFavour: (bps: string) => `${bps} in favour`,

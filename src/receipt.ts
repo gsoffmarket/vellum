@@ -18,8 +18,8 @@ export const WINDOW_MS = 30 * 24 * 60 * MINUTE_MS;
 /** CANDLE_HISTORY_MS is how far back the API keeps 1-minute candles: the 5,000 most recent. */
 export const CANDLE_HISTORY_MS = 5_000 * MINUTE_MS;
 
-/** HORIZONS_MS are the price-movement horizons, each measured to the next candle open. */
-export const HORIZONS_MS = [MINUTE_MS, 5 * MINUTE_MS] as const;
+// HORIZONS_MS are the price-movement horizons, each measured to the next candle open.
+const HORIZONS_MS = [MINUTE_MS, 5 * MINUTE_MS] as const;
 
 const MOSTLY_MAKER_SHARE = 0.8;
 const TOP_MARKETS = 5;
