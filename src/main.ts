@@ -199,6 +199,8 @@ function fillStaticText(): void {
     const value = strings[element.dataset["label"] as keyof typeof strings];
     if (typeof value === "string") element.setAttribute("aria-label", value);
   }
+  const title = document.querySelector<HTMLElement>(".hero__title");
+  if (title !== null) glideWords(title);
   (document.getElementById("address") as HTMLInputElement).placeholder = strings.addressPlaceholder;
   const notes = document.getElementById("hero-notes")!;
   notes.replaceChildren(
@@ -206,6 +208,21 @@ function fillStaticText(): void {
       const item = document.createElement("li");
       item.textContent = note;
       return item;
+    }),
+  );
+}
+
+// glideWords wraps each word of an element in its own span, each starting a beat after the last,
+// so the headline rises in word by word. The text itself is unchanged for screen readers.
+function glideWords(element: HTMLElement): void {
+  const words = (element.textContent ?? "").split(" ");
+  element.replaceChildren(
+    ...words.flatMap((word, index) => {
+      const span = document.createElement("span");
+      span.className = "glide-word";
+      span.style.animationDelay = `${0.15 + index * 0.12}s`;
+      span.textContent = word;
+      return index === 0 ? [span] : [document.createTextNode(" "), span];
     }),
   );
 }

@@ -14,7 +14,13 @@
   </head>
   <body>
     <header class="hero">
-      <div class="hero__field" aria-hidden="true"></div>
+      <div class="hero__field" aria-hidden="true">
+        <div class="hero__blobs">
+          <div class="hero__blob hero__blob--oxblood"></div>
+          <div class="hero__blob hero__blob--amber"></div>
+          <div class="hero__blob hero__blob--sage"></div>
+        </div>
+      </div>
       <nav class="topbar wrap" aria-label="Site">
         <span class="topbar__logo">
           <svg viewBox="0 0 316 96" aria-hidden="true" focusable="false">
@@ -45,7 +51,7 @@
       </nav>
       <div class="hero__body wrap">
         <h1 class="hero__title" data-text="heroTitle"></h1>
-        <form class="lookup" id="lookup" novalidate>
+        <form class="lookup glide-in" id="lookup" novalidate style="animation-delay: 0.9s">
           <label class="lookup__label" for="address" data-text="addressLabel"></label>
           <div class="lookup__row">
             <input
@@ -62,7 +68,7 @@
           </div>
           <p class="lookup__error" id="address-error" role="alert"></p>
         </form>
-        <ul class="hero__notes" id="hero-notes"></ul>
+        <ul class="hero__notes glide-in" id="hero-notes" style="animation-delay: 1.15s"></ul>
       </div>
     </header>
     <main class="receipt wrap" id="receipt" hidden></main>
