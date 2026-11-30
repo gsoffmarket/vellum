@@ -75,7 +75,28 @@ function drawBand(context: CanvasRenderingContext2D, text: ReceiptText): void {
   context.font = `400 22px ${FONT}`;
   // A partial receipt carries its reason on the card too, never only on the page.
   const status = [text.statusLabel, ...text.partialShort, text.methodLabel].join(" · ");
-  context.fillText(clip(context, status, RIGHT - LEFT), LEFT, 188);
+  context.fillText(clip(context, status, RIGHT - LEFT - 72), LEFT, 188);
+  drawMark(context, RIGHT - 44, 56);
+}
+
+// drawMark draws the Vellum mark (brand/vellum-mark.svg at 0.8 scale): the ghost pill and its "v",
+// in white on the band, 44 x 66 with its top-left corner at x, y.
+function drawMark(context: CanvasRenderingContext2D, x: number, y: number): void {
+  context.save();
+  context.strokeStyle = PAPER;
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  context.lineWidth = 2.4;
+  context.beginPath();
+  context.roundRect(x, y, 44, 66, 22);
+  context.stroke();
+  context.lineWidth = 4;
+  context.beginPath();
+  context.moveTo(x + 10.8, y + 22);
+  context.lineTo(x + 22, y + 47.6);
+  context.lineTo(x + 33.2, y + 22);
+  context.stroke();
+  context.restore();
 }
 
 function drawBody(context: CanvasRenderingContext2D, text: ReceiptText): void {

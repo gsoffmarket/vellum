@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 96" role="img" aria-label="Vellum">
+  <title>Vellum</title>
+  <rect x="2.5" y="6.5" width="55" height="83" rx="27.5" fill="none" stroke="#000" stroke-width="3"/>
+  <path d="M16 34 30 66 44 34" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(80 6)"><g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30 22 74 38 30"/><path d="M48 53h40a20 22 0 1 0-4.6 13.8"/><path d="M102 8v66"/><path d="M118 8v66"/><path d="M134 30v26a16 17 0 0 0 32 0V30m0 0v44"/><path d="M182 74V30m0 16a12 14 0 0 1 24 0v28m0-28a12 14 0 0 1 24 0v28"/></g></g>
+</svg>
