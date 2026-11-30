@@ -58,6 +58,8 @@ From Hyperliquid's docs (Info endpoint, rate limits):
 | Fills reachable | the docs say the 10,000 most recent, but the API returned 17,053 for one 30-day window (30 Nov 2026) | read until the API runs out, up to `MAX_PAGES` (20, about 40,000 fills); past that the receipt is partial and ends at the last fill read |
 | Candles reachable | the 5,000 most recent (about 3.47 days at 1 minute) | `CANDLE_HISTORY_MS`; price movement covers only that period |
 | Request weight | 1,200 per minute per IP; 20 per Info request plus per-item weight | fills are never cut by budget (a 429 waits a minute); candles get `CANDLE_WEIGHT` = 600 |
+| Market names | `spotMeta` maps spot codes such as `@107` to `HYPE/USDC` | one request alongside the fills; on failure codes are shown, the receipt is unaffected |
+| Market icons | not an API: Hyperliquid's app serves `/coins/{coin}.svg` and `/coins/{token}_spot.svg`, and an HTML page when there is none | names allowlisted before building the URL; an icon that fails to load is removed |
 
 ## Key decisions
 

@@ -10,6 +10,11 @@ Method 1.
 - Recent price movement after taker fills at 1–2 and 5–6 minutes, from 1-minute candle opens.
 - Complete or Partial status with reasons, on the page and the share card.
 - Share card, JSON data file, shared links with a frozen window, and a hide-address toggle.
+- Market tickers (spot codes named via `spotMeta`), icons from Hyperliquid's app, and a fee rate per
+  market.
+- Plain-language copy throughout, the Vellum logo and favicon, a living liquid hero with a glide-in,
+  a GitHub link, Hyperliquid™ marking with the official badge and attribution, and dark page ends so
+  mobile pull-to-refresh never shows white.
 
 Fixed before release:
 
